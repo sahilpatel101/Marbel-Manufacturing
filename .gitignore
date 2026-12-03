@@ -1,0 +1,11 @@
+.DS_Store
+*.pyc
+*.egg-info
+*.swp
+tags
+node_modules
+__pycache__
+marble_manufacturing/docs/current
+marble_manufacturing/public/dist
+.vscode
+.idea

@@ -1,0 +1,292 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_1",
+  "company",
+  "raw_material_warehouse",
+  "factory_warehouse",
+  "cb_1",
+  "wip_warehouse",
+  "fg_warehouse",
+  "scrap_warehouse",
+  "additional_cost_account",
+  "sb_2",
+  "default_wastage_percent",
+  "default_priority",
+  "cb_2",
+  "sb_3",
+  "shift_hours",
+  "shifts_per_day",
+  "weekly_off",
+  "cb_3",
+  "holiday_list",
+  "attendance_factor",
+  "planning_horizon_days",
+  "allow_stage_overlap",
+  "stage_transfer_lag_days",
+  "sb_4",
+  "overtime_hours_per_day",
+  "overtime_multiplier",
+  "additional_shift_premium",
+  "cb_4",
+  "temp_workers_per_skill",
+  "rental_machine_units",
+  "utilization_alert_threshold",
+  "sb_5",
+  "tools_html",
+  "last_replan_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_1",
+   "fieldtype": "Section Break",
+   "label": "Company & Warehouses"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "description": "Source for Material Transfer Requests when the factory warehouse is short.",
+   "fieldname": "raw_material_warehouse",
+   "fieldtype": "Link",
+   "label": "Main Store (Raw Material) Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "description": "Default warehouse for material issue, consumption and finished goods receipt.",
+   "fieldname": "factory_warehouse",
+   "fieldtype": "Link",
+   "label": "Factory Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wip_warehouse",
+   "fieldtype": "Link",
+   "label": "Work In Progress Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "description": "Leave empty to receive finished goods into the Factory Warehouse.",
+   "fieldname": "fg_warehouse",
+   "fieldtype": "Link",
+   "label": "Finished Goods Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "scrap_warehouse",
+   "fieldtype": "Link",
+   "label": "Scrap / Offcuts Warehouse",
+   "options": "Warehouse",
+   "description": "Scrap rows of a BOM (offcuts, khanda) are received here by the Manufacture entry"
+  },
+  {
+   "description": "Used to load machine and labour cost into the finished goods valuation.",
+   "fieldname": "additional_cost_account",
+   "fieldtype": "Link",
+   "label": "Expense Account for Machine / Labour Cost",
+   "options": "Account"
+  },
+  {
+   "fieldname": "sb_2",
+   "fieldtype": "Section Break",
+   "label": "Production Defaults"
+  },
+  {
+   "default": "5",
+   "fieldname": "default_wastage_percent",
+   "fieldtype": "Percent",
+   "label": "Default Wastage %"
+  },
+  {
+   "default": "Medium",
+   "fieldname": "default_priority",
+   "fieldtype": "Select",
+   "label": "Default Priority",
+   "options": "Urgent\nHigh\nMedium\nLow"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sb_3",
+   "fieldtype": "Section Break",
+   "label": "Working Calendar & Shifts"
+  },
+  {
+   "default": "8",
+   "fieldname": "shift_hours",
+   "fieldtype": "Float",
+   "label": "Hours per Shift"
+  },
+  {
+   "default": "1",
+   "fieldname": "shifts_per_day",
+   "fieldtype": "Int",
+   "label": "Shifts per Day"
+  },
+  {
+   "default": "Sunday",
+   "fieldname": "weekly_off",
+   "fieldtype": "Select",
+   "label": "Weekly Off",
+   "options": "Sunday\nFriday\nSaturday\nNone"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday List",
+   "options": "Holiday List"
+  },
+  {
+   "default": "95",
+   "description": "Expected share of workers present on a working day.",
+   "fieldname": "attendance_factor",
+   "fieldtype": "Percent",
+   "label": "Attendance Factor %"
+  },
+  {
+   "default": "180",
+   "fieldname": "planning_horizon_days",
+   "fieldtype": "Int",
+   "label": "Planning Horizon (Days)"
+  },
+  {
+   "default": "1",
+   "description": "Slabs move to the next stage in batches instead of waiting for the full lot.",
+   "fieldname": "allow_stage_overlap",
+   "fieldtype": "Check",
+   "label": "Allow Stage Overlap (batch transfer)"
+  },
+  {
+   "default": "1",
+   "depends_on": "allow_stage_overlap",
+   "fieldname": "stage_transfer_lag_days",
+   "fieldtype": "Int",
+   "label": "Stage Transfer Lag (Days)"
+  },
+  {
+   "fieldname": "sb_4",
+   "fieldtype": "Section Break",
+   "label": "Capacity Resolution Assumptions"
+  },
+  {
+   "default": "2",
+   "fieldname": "overtime_hours_per_day",
+   "fieldtype": "Float",
+   "label": "Approved Overtime Hours / Day"
+  },
+  {
+   "default": "1.5",
+   "fieldname": "overtime_multiplier",
+   "fieldtype": "Float",
+   "label": "Overtime Pay Multiplier"
+  },
+  {
+   "default": "10",
+   "fieldname": "additional_shift_premium",
+   "fieldtype": "Percent",
+   "label": "Additional Shift Premium %"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2",
+   "fieldname": "temp_workers_per_skill",
+   "fieldtype": "Int",
+   "label": "Temporary Workers Available per Skill"
+  },
+  {
+   "default": "1",
+   "fieldname": "rental_machine_units",
+   "fieldtype": "Int",
+   "label": "Rental / Additional Machine Units"
+  },
+  {
+   "default": "85",
+   "fieldname": "utilization_alert_threshold",
+   "fieldtype": "Percent",
+   "label": "Utilization Alert Threshold %"
+  },
+  {
+   "fieldname": "sb_5",
+   "fieldtype": "Section Break",
+   "label": "Tools"
+  },
+  {
+   "fieldname": "tools_html",
+   "fieldtype": "HTML",
+   "label": "Tools"
+  },
+  {
+   "fieldname": "last_replan_on",
+   "fieldtype": "Datetime",
+   "label": "Last Replanned On",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-03 10:46:50.000000",
+ "modified_by": "Administrator",
+ "module": "Marble Manufacturing",
+ "name": "Marble Manufacturing Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing User",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

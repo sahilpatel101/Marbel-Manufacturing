@@ -1,0 +1,30 @@
+{
+ "content": null,
+ "creation": "2026-12-02 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "chart-gantt",
+ "idx": 0,
+ "modified": "2026-12-02 18:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marble Manufacturing",
+ "name": "stone-capacity-dashboard",
+ "owner": "Administrator",
+ "page_name": "stone-capacity-dashboard",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Manufacturing Manager"
+  },
+  {
+   "role": "Manufacturing User"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Production Capacity Dashboard"
+}

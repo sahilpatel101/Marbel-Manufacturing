@@ -1,0 +1,396 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-02 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "sb_1",
+  "production_order",
+  "customer",
+  "project_name",
+  "company",
+  "cb_1",
+  "planned_start_date",
+  "required_delivery_date",
+  "priority",
+  "include_planned_load",
+  "sb_2",
+  "item_code",
+  "qty",
+  "bom_no",
+  "use_multi_level_bom",
+  "cb_2",
+  "wastage_percent",
+  "estimated_revenue",
+  "sb_3",
+  "result_rating",
+  "result",
+  "expected_completion_date",
+  "revised_delivery_date",
+  "cb_3",
+  "material_ok",
+  "machine_ok",
+  "labour_ok",
+  "delivery_ok",
+  "cb_4",
+  "bottleneck",
+  "recommended_action",
+  "estimated_cost",
+  "sb_4",
+  "summary_html",
+  "sb_5",
+  "requirements",
+  "sb_6",
+  "scenarios",
+  "sb_7",
+  "decision",
+  "selected_scenario",
+  "management_approval_required",
+  "cb_5",
+  "decision_by",
+  "decision_on",
+  "decision_remarks",
+  "created_production_order"
+ ],
+ "fields": [
+  {
+   "default": "CFC-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "options": "CFC-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "sb_1",
+   "fieldtype": "Section Break",
+   "label": "Project"
+  },
+  {
+   "description": "Optional. Pick an order in category B or C, or describe a new project below.",
+   "fieldname": "production_order",
+   "fieldtype": "Link",
+   "label": "Existing Work Order",
+   "options": "Work Order"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "project_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Project Name"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "planned_start_date",
+   "fieldtype": "Date",
+   "label": "Earliest Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "required_delivery_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Required Delivery Date",
+   "reqd": 1
+  },
+  {
+   "default": "Medium",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Urgent\nHigh\nMedium\nLow"
+  },
+  {
+   "default": "1",
+   "fieldname": "include_planned_load",
+   "fieldtype": "Check",
+   "label": "Treat Category B (Planned) as Committed"
+  },
+  {
+   "fieldname": "sb_2",
+   "fieldtype": "Section Break",
+   "label": "Product"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "label": "Quantity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bom_no",
+   "fieldtype": "Link",
+   "label": "BOM (Routing & Materials)",
+   "options": "BOM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "use_multi_level_bom",
+   "fieldtype": "Check",
+   "label": "Use Multi-Level BOM",
+   "default": "1",
+   "description": "Include sub-assembly operations and explode raw materials of child BOMs (same as the Work Order setting)."
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wastage_percent",
+   "fieldtype": "Percent",
+   "label": "Wastage %"
+  },
+  {
+   "fieldname": "estimated_revenue",
+   "fieldtype": "Currency",
+   "label": "Estimated Revenue (for profitability)"
+  },
+  {
+   "fieldname": "sb_3",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "result_rating",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Feasibility Rating",
+   "options": "\nGREEN\nYELLOW\nORANGE\nRED",
+   "read_only": 1
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Result",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expected_completion_date",
+   "fieldtype": "Date",
+   "label": "Expected Completion (Current Resources)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "revised_delivery_date",
+   "fieldtype": "Date",
+   "label": "Best Achievable Completion",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "material_ok",
+   "fieldtype": "Check",
+   "label": "1. Sufficient Material",
+   "read_only": 1
+  },
+  {
+   "fieldname": "machine_ok",
+   "fieldtype": "Check",
+   "label": "2. Sufficient Machine Capacity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "labour_ok",
+   "fieldtype": "Check",
+   "label": "3. Sufficient Skilled Manpower",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivery_ok",
+   "fieldtype": "Check",
+   "label": "4. Delivery Date Can Be Met",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bottleneck",
+   "fieldtype": "Data",
+   "label": "Bottleneck Resource",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recommended_action",
+   "fieldtype": "Small Text",
+   "label": "5. Recommended Corrective Action",
+   "read_only": 1
+  },
+  {
+   "fieldname": "estimated_cost",
+   "fieldtype": "Currency",
+   "label": "Estimated Internal Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_4",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "summary_html",
+   "fieldtype": "HTML",
+   "label": "Summary"
+  },
+  {
+   "fieldname": "sb_5",
+   "fieldtype": "Section Break",
+   "label": "Resource Requirement vs Capacity (Delivery Window)"
+  },
+  {
+   "fieldname": "requirements",
+   "fieldtype": "Table",
+   "label": "Requirements",
+   "options": "Feasibility Requirement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_6",
+   "fieldtype": "Section Break",
+   "label": "What-If Scenarios"
+  },
+  {
+   "fieldname": "scenarios",
+   "fieldtype": "Table",
+   "label": "Scenarios",
+   "options": "Feasibility Scenario",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_7",
+   "fieldtype": "Section Break",
+   "label": "Management Decision"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "decision",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Decision",
+   "options": "Pending\nAccepted\nRejected"
+  },
+  {
+   "fieldname": "selected_scenario",
+   "fieldtype": "Data",
+   "label": "Approved Scenario"
+  },
+  {
+   "fieldname": "management_approval_required",
+   "fieldtype": "Check",
+   "label": "Management Approval Required",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "decision_by",
+   "fieldtype": "Link",
+   "label": "Decision By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decision_on",
+   "fieldtype": "Datetime",
+   "label": "Decision On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decision_remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "created_production_order",
+   "fieldtype": "Link",
+   "label": "Work Order",
+   "options": "Work Order",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-02 19:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marble Manufacturing",
+ "name": "Capacity Feasibility Check",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "project_name",
+ "track_changes": 1
+}
